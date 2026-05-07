@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haynes — Peluquería y Estética en Zaragoza</title>
+<meta name="description" content="Haynes, peluquería premium en Zaragoza. 4.9 estrellas en Google con más de 360 reseñas. Especialistas en coloración, recogidos y novias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<style>
+:root{--bg:#0a0a0a;--surface:#111;--surface-2:#1a1a1a;--gold:#c9a96e;--gold-light:#dbc195;--text:#fff;--text-muted:#a3a3a3;--text-dim:#666;--border:rgba(255,255,255,0.06);--ease:cubic-bezier(0.4,0,0.2,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-weight:400;line-height:1.6;overflow-x:hidden;cursor:auto}
+::selection{background:var(--gold);color:var(--bg)}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:var(--text-dim);border-radius:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.preloader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s,visibility .5s}
+.preloader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes preloaderFallback{0%,90%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
+.preloader{animation:preloaderFallback 3.5s ease forwards}
+.preloader-text{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,6vw,5rem);font-weight:300;color:var(--gold);overflow:hidden;letter-spacing:.02em}
+.preloader-text span{display:inline-block;transform:translateY(100%)}
+.preloader-bar{width:200px;height:1px;background:rgba(255,255,255,.1);margin-top:2rem;position:relative;overflow:hidden}
+.preloader-bar-fill{position:absolute;left:0;top:0;height:100%;width:0;background:var(--gold)}
+.preloader-curtain{position:absolute;inset:0;background:var(--bg);z-index:2;transform-origin:top}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.035;mix-blend-mode:overlay}
+.noise::before{content:'';position:absolute;inset:-200%;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") repeat}
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center;transition:all .5s var(--ease)}
+.nav.scrolled{padding:1.5rem 4rem;background:rgba(10,10,10,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,2vw,1.4rem);font-weight:300;letter-spacing:.02em}
+.nav-logo em{color:var(--gold);font-style:italic}
+.nav-links{display:flex;gap:3rem;list-style:none;align-items:center}
+.nav-links a{font-family:'Cormorant Garamond',serif;font-size:.95rem;color:var(--text-muted);transition:all .3s;position:relative;letter-spacing:.08em;text-transform:uppercase;font-weight:400}
+.nav-links a::after{content:'';position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{font-family:'Inter',sans-serif;padding:.85rem 2rem;background:var(--gold);color:var(--bg);font-size:.8rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;transition:all .3s;border:1px solid var(--gold)}
+.nav-cta:hover{background:transparent;color:var(--gold)}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.hero-content{padding:8rem 4rem 4rem;display:flex;flex-direction:column;justify-content:center}
+.hero-eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.2em;color:var(--gold);margin-bottom:1.5rem}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,10vw,8rem);font-weight:300;line-height:1;letter-spacing:.02em;margin-bottom:1.5rem}
+.hero-title em{color:var(--gold);font-style:italic}
+.hero-subtitle{font-size:clamp(1rem,2vw,1.25rem);color:var(--text-muted);line-height:1.6;max-width:440px;margin-bottom:2.5rem}
+.hero-rating{display:flex;align-items:center;gap:1rem;margin-bottom:2.5rem}
+.hero-rating-stars{display:flex;gap:.15rem;color:var(--gold)}
+.hero-rating-text{font-size:.85rem;color:var(--text-muted)}
+.hero-cta{display:inline-flex;align-items:center;gap:.75rem;padding:1rem 2.5rem;background:var(--gold);color:var(--bg);font-size:.85rem;font-weight:500;transition:background .3s;width:fit-content}
+.hero-cta:hover{background:var(--gold-light)}
+.hero-image{position:relative;overflow:hidden;height:100vh}
+.hero-image img{width:100%;height:100%;object-fit:cover}
+.hero-image::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--bg) 0%,transparent 30%)}
+@media(max-width:768px){.hero{grid-template-columns:1fr}.hero-image{height:50vh;order:-1}.hero-image::after{background:linear-gradient(to bottom,transparent 60%,var(--bg) 100%)}.hero-content{padding:2rem;padding-top:6rem}}
+.marquee{overflow:hidden;white-space:nowrap;padding:2rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.marquee-track{display:inline-flex;gap:3rem;animation:marquee 25s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-item{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,2.5vw,1.6rem);color:var(--text-dim);padding:0 1.5rem}
+.marquee-item span{color:var(--gold);margin-right:1.5rem}
+.trust{padding:4rem;display:flex;justify-content:space-around;border-bottom:1px solid var(--border)}
+.trust-item{text-align:center}
+.trust-number{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,8vw,8rem);font-weight:300;color:var(--gold)}
+.trust-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.15em;color:var(--text-dim);margin-top:.5rem}
+.story{padding:8rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.story-image{position:relative}
+.story-image img{width:100%;border-radius:20px}
+.story-eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.2em;color:var(--gold);margin-bottom:1.5rem}
+.story-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.2rem);font-weight:300;margin-bottom:2rem}
+.story-text{color:var(--text-muted);line-height:1.8;margin-bottom:1.5rem}
+@media(max-width:1024px){.story{grid-template-columns:1fr}}
+.services{padding:8rem 4rem}
+.services-header{margin-bottom:4rem}
+.services-eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.2em;color:var(--gold);margin-bottom:1rem}
+.services-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.2rem);font-weight:300}
+.service-item{display:flex;justify-content:space-between;align-items:center;padding:2rem 0;border-bottom:1px solid var(--border);cursor:pointer;transition:all .5s var(--ease)}
+.service-item:hover{padding-left:1rem;border-color:var(--gold)}
+.service-name{font-size:clamp(1.3rem,2.5vw,1.6rem)}
+.service-desc{color:var(--text-dim);font-size:.85rem;margin-top:.25rem}
+.service-arrow{color:var(--text-dim);transition:all .3s}
+.service-item:hover .service-arrow{transform:translateX(10px);color:var(--gold)}
+.gallery{padding:8rem 4rem}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.gallery-item{position:relative;overflow:hidden;border-radius:12px;cursor:pointer}
+.gallery-item img{width:100%;height:300px;object-fit:cover;transition:transform .6s,filter .6s;filter:grayscale(30%)}
+.gallery-item:hover img{transform:scale(1.04);filter:grayscale(0)}
+.gallery-item::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),transparent);opacity:0;transition:opacity .5s}
+.gallery-item:hover::after{opacity:1}
+.gallery-caption{position:absolute;bottom:1.5rem;left:1.5rem;font-size:.85rem;color:var(--text);opacity:0;transform:translateY(20px);transition:all .5s;z-index:2}
+.gallery-item:hover .gallery-caption{opacity:1;transform:translateY(0)}
+@media(max-width:768px){.gallery-grid{grid-template-columns:repeat(2,1fr)}.trust{flex-direction:column;gap:2rem}}
+@media(max-width:600px){.gallery-grid{grid-template-columns:1fr}}
+.testimonials{padding:8rem 4rem;background:var(--surface)}
+.testimonials-header{text-align:center;margin-bottom:4rem}
+.testimonials-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.2rem);font-weight:300}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.testimonial{padding:2.5rem;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
+.testimonial-stars{color:var(--gold);margin-bottom:1.5rem}
+.testimonial-text{font-size:.95rem;color:var(--text-muted);line-height:1.7;margin-bottom:2rem}
+.testimonial-author{font-size:.85rem;font-weight:500}
+.testimonial-date{font-size:.75rem;color:var(--text-dim);margin-top:.25rem}
+@media(max-width:768px){.testimonials-grid{grid-template-columns:1fr}.nav-links{display:none}}
+.cta{padding:8rem 4rem;text-align:center;background:var(--bg)}
+.cta-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.2rem);font-weight:300;margin-bottom:1.5rem}
+.cta-subtitle{font-size:clamp(1rem,2vw,1.25rem);color:var(--text-muted);margin-bottom:2.5rem}
+.cta-button{display:inline-block;padding:1.25rem 3rem;background:var(--gold);color:var(--bg);font-size:1rem;font-weight:500;transition:background .3s}
+.cta-button:hover{background:var(--gold-light)}
+.contact{padding:8rem 4rem}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.contact-eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.2em;color:var(--gold);margin-bottom:1rem}
+.contact-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:300;margin-bottom:2rem}
+.contact-detail{margin-bottom:1.5rem}
+.contact-label{font-size:.75rem;color:var(--text-dim);margin-bottom:.25rem}
+.contact-value{font-size:.95rem}
+.form-group{position:relative;margin-bottom:2rem}
+.form-group input,.form-group textarea{width:100%;background:transparent;border:none;border-bottom:1px solid var(--border);padding:1rem 0;color:var(--text);font-family:'Inter',sans-serif;outline:none;transition:border-color .3s}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--gold)}
+.form-group label{position:absolute;left:0;top:1rem;color:var(--text-muted);font-size:.85rem;transition:all .3s;pointer-events:none}
+.form-group input:focus+label,.form-group input:not(:placeholder-shown)+label,.form-group textarea:focus+label,.form-group textarea:not(:placeholder-shown)+label{top:-.5rem;font-size:.7rem;color:var(--gold)}
+.form-submit{padding:1rem 2.5rem;background:var(--gold);color:var(--bg);border:none;font-family:'Inter',sans-serif;font-size:.85rem;font-weight:500;cursor:pointer;transition:background .3s}
+.form-submit:hover{background:var(--gold-light)}
+@media(max-width:1024px){.contact-grid{grid-template-columns:1fr}}
+.footer{padding:4rem;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,2vw,1.4rem);margin-bottom:1rem}
+.footer-text{font-size:.85rem;color:var(--text-dim);line-height:1.7}
+.footer-title{font-size:.75rem;text-transform:uppercase;letter-spacing:.15em;color:var(--text-dim);margin-bottom:1.5rem}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:.75rem}
+.footer-links a{font-size:.85rem;color:var(--text-muted);transition:color .3s}
+.footer-links a:hover{color:var(--gold)}
+.footer-bottom{grid-column:1/-1;text-align:center;padding-top:2rem;border-top:1px solid var(--border);font-size:.75rem;color:var(--text-dim)}
+@media(max-width:1024px){.footer{grid-template-columns:repeat(2,1fr)}}@media(max-width:768px){.footer{grid-template-columns:1fr}}
+.reveal{opacity:0;transform:translateY(50px);transition:.8s var(--ease)}
+.reveal.active{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+<div class="preloader-text"><span>Hay</span><span>nes</span></div>
+<div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+<div class="preloader-curtain"></div>
+</div>
+<!-- NOISE -->
+<div class="noise"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+<div class="nav-logo">Hay<em>nes</em></div>
+<ul class="nav-links">
+<li><a href="#story">Historia</a></li>
+<li><a href="#services">Servicios</a></li>
+<li><a href="#gallery">Galeria</a></li>
+<li><a href="#contact">Contacto</a></li>
+</ul>
+<a href="#contact" class="nav-cta">Reservar cita</a>
+</nav>
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
+<div class="hero-eyebrow">Peluquería en Zaragoza</div>
+<h1 class="hero-title">Hay<em>nes</em></h1>
+<p class="hero-subtitle">Alquimistas de emociones en el corazón del Casco Antiguo. Especialistas en coloración, recogidos y preparación de novias.</p>
+<div class="hero-rating">
+<div class="hero-rating-stars"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+<div class="hero-rating-text">4.9 en Google &middot; 364 reseñas</div>
+</div>
+<a href="#contact" class="hero-cta">Reservar cita</a>
+</div>
+<div class="hero-image">
+<img src="images/galeria1.webp" alt="Interior de Haynes en Zaragoza">
+</div>
+</section>
+<!-- MARQUEE -->
+<section class="marquee">
+<div class="marquee-track">
+<span class="marquee-item"><span>--</span>Coloracion</span>
+<span class="marquee-item"><span>--</span>Recogidos</span>
+<span class="marquee-item"><span>--</span>Novias</span>
+<span class="marquee-item"><span>--</span>Cortes</span>
+<span class="marquee-item"><span>--</span>Estética</span>
+<span class="marquee-item"><span>--</span>Coloracion</span>
+<span class="marquee-item"><span>--</span>Recogidos</span>
+<span class="marquee-item"><span>--</span>Novias</span>
+<span class="marquee-item"><span>--</span>Cortes</span>
+<span class="marquee-item"><span>--</span>Estética</span>
+</div>
+</section>
+<!-- TRUST -->
+<section class="trust">
+<div class="trust-item">
+<div class="trust-number">4.9</div>
+<div class="trust-label">Estrellas Google</div>
+</div>
+<div class="trust-item">
+<div class="trust-number">364</div>
+<div class="trust-label">Resenas</div>
+</div>
+<div class="trust-item">
+<div class="trust-number">Zgz</div>
+<div class="trust-label">Casco Antiguo</div>
+</div>
+</section>
+<!-- STORY -->
+<section class="story" id="story">
+<div class="story-image reveal">
+<img src="images/extra2.webp" alt="Resultado de corte en Haynes">
+</div>
+<div class="story-content reveal">
+<div class="story-eyebrow">Nuestra historia</div>
+<h2 class="story-title">Más que una peluquería</h2>
+<p class="story-text">En Haynes no creemos en simples cortes de pelo. Creemos en transformaciones. Desde nuestra esquina de la Plaza de San Miguel, en el alma del Casco Antiguo de Zaragoza, llevamos años creando looks que no solo cambian el aspecto, sino también la actitud.</p>
+<p class="story-text">Somos especialistas en coloración, recogidos y preparación de novias. Pero sobre todo, somos alquimistas de emociones: cada cliente que se sienta en nuestra silla sale con algo más que un nuevo estilo.</p>
+</div>
+</section>
+<!-- SERVICES -->
+<section class="services" id="services">
+<div class="services-header reveal">
+<div class="services-eyebrow">Servicios</div>
+<h2 class="services-title">Lo que hacemos</h2>
+</div>
+<div class="service-item reveal">
+<div><div class="service-name">Corte y peinado</div><div class="service-desc">Técnicas actuales y clásicas. Hombre, mujer y niños.</div></div>
+<div class="service-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+</div>
+<div class="service-item reveal">
+<div><div class="service-name">Coloracion y tinte</div><div class="service-desc">Balayage, mechas y coloración completa.</div></div>
+<div class="service-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+</div>
+<div class="service-item reveal">
+<div><div class="service-name">Recogidos</div><div class="service-desc">Para eventos, bodas y ocasiones especiales.</div></div>
+<div class="service-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+</div>
+<div class="service-item reveal">
+<div><div class="service-name">Novias</div><div class="service-desc">Día completo de preparación para tu boda.</div></div>
+<div class="service-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+</div>
+<div class="service-item reveal">
+<div><div class="service-name">Estética</div><div class="service-desc">Cuidado facial y corporal.</div></div>
+<div class="service-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+</div>
+<div class="service-item reveal">
+<div><div class="service-name">Caballeros</div><div class="service-desc">Corte clásico y arreglo de barba.</div></div>
+<div class="service-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+</div>
+</section>
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+<div class="gallery-grid">
+<div class="gallery-item reveal"><img src="images/galeria1.webp" alt="Trabajo de coloración en Haynes"><div class="gallery-caption">Coloracion</div></div>
+<div class="gallery-item reveal"><img src="images/galeria2.webp" alt="Resultado de mechas"><div class="gallery-caption">Mechas</div></div>
+<div class="gallery-item reveal"><img src="images/galeria3.webp" alt="Balayage en Haynes"><div class="gallery-caption">Balayage</div></div>
+<div class="gallery-item reveal"><img src="images/galeria4.webp" alt="Corte profesional"><div class="gallery-caption">Corte</div></div>
+<div class="gallery-item reveal"><img src="images/galeria5.webp" alt="Antes y despues"><div class="gallery-caption">Transformacion</div></div>
+<div class="gallery-item reveal"><img src="images/galeria6.webp" alt="Estilo final"><div class="gallery-caption">Estilo</div></div>
+</div>
+</section>
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+<div class="testimonials-header reveal">
+<h2 class="testimonials-title">Lo que dicen nuestros clientes</h2>
+</div>
+<div class="testimonials-grid">
+<div class="testimonial reveal">
+<div class="testimonial-stars"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+<p class="testimonial-text">Llevo más de dos años viniendo a Haynes y el trato es excepcional. Mi coloración nunca había quedado tan bien. Se nota que son auténticos profesionales.</p>
+<div class="testimonial-author">Marta R.</div>
+<div class="testimonial-date">Hace 1 semana</div>
+</div>
+<div class="testimonial reveal">
+<div class="testimonial-stars"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+<p class="testimonial-text">Me preparé para mi boda aquí y fue el mejor acierto. El recogido duró toda la noche perfecto y el equipo me hizo sentir especial desde el primer momento.</p>
+<div class="testimonial-author">Lucia M.</div>
+<div class="testimonial-date">Hace 3 semanas</div>
+</div>
+<div class="testimonial reveal">
+<div class="testimonial-stars"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+<p class="testimonial-text">Profesionales de verdad. Entienden exactamente lo que pides y lo mejoran. El ambiente del salón es fantástico y la ubicación en el Casco Antiguo es ideal.</p>
+<div class="testimonial-author">Carlos V.</div>
+<div class="testimonial-date">Hace 2 semanas</div>
+</div>
+</div>
+</section>
+<!-- CTA -->
+<section class="cta">
+<h2 class="cta-title reveal">¿Lista para tu transformación?</h2>
+<p class="cta-subtitle reveal">Reserva tu cita hoy y descubre por qué somos la opción de confianza en el Casco Antiguo de Zaragoza.</p>
+<a href="#contact" class="cta-button reveal">Reservar cita</a>
+</section>
+<!-- CONTACT -->
+<section class="contact" id="contact">
+<div class="contact-grid">
+<div class="contact-info reveal">
+<div class="contact-eyebrow">Contacto</div>
+<h2 class="contact-title">Visítanos</h2>
+<div class="contact-detail">
+<div class="contact-label">Dirección</div>
+<div class="contact-value">Pl. de San Miguel, 11<br>Casco Antiguo, 50001 Zaragoza</div>
+</div>
+<div class="contact-detail">
+<div class="contact-label">Teléfono</div>
+<div class="contact-value">+34 976 32 91 97</div>
+</div>
+<div class="contact-detail">
+<div class="contact-label">Horario</div>
+<div class="contact-value">Lun - Vie: 9:30 - 20:00<br>Sáb: 9:00 - 14:00</div>
+</div>
+</div>
+<form class="contact-form reveal">
+<div class="form-group">
+<input type="text" id="name" placeholder=" " required>
+<label for="name">Nombre</label>
+</div>
+<div class="form-group">
+<input type="email" id="email" placeholder=" " required>
+<label for="email">Email</label>
+</div>
+<div class="form-group">
+<input type="tel" id="phone" placeholder=" ">
+<label for="phone">Teléfono</label>
+</div>
+<div class="form-group">
+<textarea id="message" rows="4" placeholder=" " required></textarea>
+<label for="message">Mensaje</label>
+</div>
+<button type="submit" class="form-submit">Enviar mensaje</button>
+</form>
+</div>
+</section>
+<!-- FOOTER -->
+<footer class="footer">
+<div class="footer-col">
+<div class="footer-logo">Hay<em>nes</em></div>
+<p class="footer-text">Alquimistas de emociones en el corazón del Casco Antiguo de Zaragoza. Especialistas en coloración, recogidos y novias.</p>
+</div>
+<div class="footer-col">
+<div class="footer-title">Navegación</div>
+<ul class="footer-links">
+<li><a href="#story">Historia</a></li>
+<li><a href="#services">Servicios</a></li>
+<li><a href="#gallery">Galeria</a></li>
+<li><a href="#contact">Contacto</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<div class="footer-title">Contacto</div>
+<ul class="footer-links">
+<li>Pl. de San Miguel, 11</li>
+<li>50001 Zaragoza</li>
+<li>+34 976 32 91 97</li>
+</ul>
+</div>
+<div class="footer-col">
+<div class="footer-title">Horario</div>
+<ul class="footer-links">
+<li>Lun - Vie: 9:30 - 20:00</li>
+<li>Sab: 9:00 - 14:00</li>
+</ul>
+</div>
+<div class="footer-bottom">Haynes 2026 — Zaragoza</div>
+</footer>
+<script>
+const lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1-Math.pow(2,-10*t)),smoothWheel:true});
+function raf(time){lenis.raf(time);requestAnimationFrame(raf)}
+requestAnimationFrame(raf);
+lenis.on('scroll',ScrollTrigger.update);
+gsap.ticker.add(time=>{lenis.raf(time*1000)});
+gsap.ticker.lagSmoothing(0);
+const preloaderTl=gsap.timeline({onComplete:()=>{document.getElementById('preloader').style.display='none'}});
+preloaderTl.to('.preloader-text span',{y:0,opacity:1,duration:.8,stagger:.08,ease:'power3.out'})
+.to('.preloader-bar-fill',{width:'100%',duration:.9,ease:'power2.inOut'},'-=.4')
+.to('.preloader-curtain',{scaleY:0,duration:.7,ease:'power3.inOut'})
+.to('#preloader',{opacity:0,duration:.5,ease:'power2.out'});
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{if(window.scrollY>60){nav.classList.add('scrolled')}else{nav.classList.remove('scrolled')}});
+gsap.to('.hero-image img',{yPercent:15,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.hero-content',{yPercent:-8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+const revealObserver=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('active');revealObserver.unobserve(entry.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+</script>
+</body>
+</html>
